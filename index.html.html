@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jasa Titip Toga UPI</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #8B0000;
+    --maroon-light: #A50000;
+    --gold: #C9A84C;
+    --gold-light: #F0C84A;
+    --cream: #FDF6E3;
+    --dark: #1A0A00;
+    --blue-upi: #003A70;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #0d0d0d;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 30px 16px;
+  }
+
+  .poster {
+    width: 480px;
+    max-width: 100%;
+    background: var(--dark);
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 0 1px rgba(201,168,76,0.2);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 320px;
+    overflow: hidden;
+    background: var(--maroon);
+  }
+
+  /* Isola building silhouette */
+  .isola-bg {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 100%;
+  }
+
+  .sky-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #1a0a2e 0%, #3d1a00 40%, #8B0000 70%, #5a0000 100%);
+  }
+
+  .stars {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+  }
+
+  /* Isola SVG building */
+  .isola-silhouette {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 420px;
+    opacity: 0.55;
+    filter: drop-shadow(0 0 20px rgba(201,168,76,0.3));
+  }
+
+  /* Toga figure */
+  .toga-figure {
+    position: absolute;
+    bottom: 10px;
+    right: 24px;
+    width: 130px;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .toga-body {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* UPI-colored toga SVG */
+  .toga-svg {
+    width: 130px;
+    height: 200px;
+    filter: drop-shadow(0 8px 24px rgba(201,168,76,0.5));
+  }
+
+  /* Gold glow ring */
+  .glow-ring {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 80px; height: 20px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.5), transparent 70%);
+    filter: blur(6px);
+  }
+
+  /* Hero text overlay */
+  .hero-text {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px 24px;
+    background: linear-gradient(to top, rgba(26,10,0,0.95) 0%, transparent 60%);
+  }
+
+  .badge-top {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    animation: pulse-badge 2s infinite;
+  }
+
+  @keyframes pulse-badge {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.6); }
+    50% { box-shadow: 0 0 0 8px rgba(201,168,76,0); }
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--dark);
+    border-radius: 50%;
+    animation: blink 1s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+  }
+
+  .hero-title span {
+    color: var(--gold-light);
+  }
+
+  .hero-subtitle {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* UPI Logo area */
+  .upi-logo-badge {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 52px;
+    height: 52px;
+    background: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    font-family: 'Playfair Display', serif;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .upi-logo-text {
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--maroon);
+    line-height: 1;
+  }
+
+  .upi-logo-sub {
+    font-size: 6px;
+    font-weight: 700;
+    color: var(--blue-upi);
+    letter-spacing: 0.5px;
+    margin-top: 1px;
+  }
+
+  /* ── BODY ── */
+  .body {
+    padding: 24px 20px;
+    background: linear-gradient(180deg, var(--dark) 0%, #0d0500 100%);
+  }
+
+  /* Harga Section - most important */
+  .price-section {
+    margin-bottom: 20px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(201,168,76,0.4), transparent);
+  }
+
+  .price-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .price-card {
+    border-radius: 16px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .price-card:hover { transform: translateX(4px); }
+
+  .price-card.highlight {
+    background: linear-gradient(135deg, var(--gold) 0%, #e8a020 50%, var(--gold) 100%);
+    background-size: 200% 200%;
+    animation: shimmer 3s ease infinite;
+    box-shadow: 0 8px 30px rgba(201,168,76,0.4), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .price-card.regular {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .price-card-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .price-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .price-info { flex: 1; }
+
+  .price-name {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .price-card.highlight .price-name { color: var(--dark); }
+  .price-card.regular .price-name { color: var(--white); }
+
+  .price-desc {
+    font-size: 10px;
+    margin-top: 2px;
+    font-weight: 500;
+  }
+  .price-card.highlight .price-desc { color: rgba(26,10,0,0.7); }
+  .price-card.regular .price-desc { color: rgba(255,255,255,0.5); }
+
+  .price-tag {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .price-card.highlight .price-amount { color: var(--dark); }
+  .price-card.regular .price-amount { color: var(--gold-light); }
+
+  .price-strikethrough {
+    font-size: 11px;
+    text-decoration: line-through;
+    opacity: 0.6;
+  }
+  .price-card.highlight .price-strikethrough { color: var(--dark); }
+  .price-card.regular .price-strikethrough { color: rgba(255,255,255,0.4); }
+
+  .save-badge {
+    position: absolute;
+    top: -1px;
+    right: 12px;
+    background: var(--maroon);
+    color: white;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 0 0 8px 8px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Benefits */
+  .benefits-section {
+    margin-bottom: 20px;
+  }
+
+  .benefit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 12px;
+    border-left: 3px solid var(--gold);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .benefit-item:hover {
+    background: rgba(201,168,76,0.08);
+  }
+
+  .benefit-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .benefit-text { flex: 1; }
+
+  .benefit-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+
+  .benefit-desc {
+    font-size: 10px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.4;
+  }
+
+  /* Expandable detail */
+  .benefit-detail {
+    font-size: 10px;
+    color: rgba(201,168,76,0.8);
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    display: none;
+    line-height: 1.5;
+  }
+
+  .benefit-item.expanded .benefit-detail {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .expand-icon {
+    font-size: 12px;
+    color: var(--gold);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+    margin-top: 2px;
+  }
+  .benefit-item.expanded .expand-icon { transform: rotate(180deg); }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.3), transparent);
+    margin: 20px 0;
+  }
+
+  /* CTA Section */
+  .cta-section {
+    text-align: center;
+  }
+
+  .urgency-bar {
+    background: rgba(139,0,0,0.3);
+    border: 1px solid rgba(139,0,0,0.5);
+    border-radius: 10px;
+    padding: 8px 16px;
+    margin-bottom: 16px;
+    font-size: 11px;
+    color: #ff8080;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    animation: pulse-red 2s infinite;
+  }
+  @keyframes pulse-red {
+    0%,100%{ border-color: rgba(139,0,0,0.5); }
+    50%{ border-color: rgba(220,0,0,0.8); }
+  }
+
+  .cta-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(37,211,102,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    border: none;
+    margin-bottom: 10px;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(37,211,102,0.5);
+  }
+
+  .cta-button:active { transform: scale(0.98); }
+
+  .wa-icon {
+    font-size: 20px;
+  }
+
+  .contact-number {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+  }
+
+  .contact-number strong {
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  /* Tabs for price selection */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 7px 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .tab.active {
+    background: rgba(201,168,76,0.15);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* Footer tagline */
+  .footer-tagline {
+    background: linear-gradient(135deg, var(--maroon) 0%, var(--blue-upi) 100%);
+    padding: 14px 20px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.5px;
+    position: relative;
+  }
+
+  .footer-tagline::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .footer-gold { color: var(--gold-light); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="sky-gradient"></div>
+
+    <!-- Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Isola Building SVG silhouette -->
+    <svg class="isola-silhouette" viewBox="0 0 420 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Main building body -->
+      <rect x="120" y="80" width="180" height="120" fill="#C9A84C" opacity="0.6"/>
+      <!-- Central tower -->
+      <rect x="165" y="30" width="90" height="70" fill="#C9A84C" opacity="0.7"/>
+      <!-- Tower top arch -->
+      <path d="M165 30 Q210 0 255 30" fill="#C9A84C" opacity="0.7"/>
+      <!-- Left wing -->
+      <rect x="60" y="100" width="70" height="100" fill="#C9A84C" opacity="0.5"/>
+      <!-- Right wing -->
+      <rect x="290" y="100" width="70" height="100" fill="#C9A84C" opacity="0.5"/>
+      <!-- Windows central -->
+      <rect x="195" y="45" width="30" height="40" rx="15" fill="#1a0a2e" opacity="0.8"/>
+      <!-- Windows left wing -->
+      <rect x="75" y="115" width="16" height="22" rx="8" fill="#1a0a2e" opacity="0.6"/>
+      <rect x="100" y="115" width="16" height="22" rx="8" fill="#1a0a2e" opacity="0.6"/>
+      <!-- Windows right wing -->
+      <rect x="310" y="115" width="16" height="22" rx="8" fill="#1a0a2e" opacity="0.6"/>
+      <rect x="335" y="115" width="16" height="22" rx="8" fill="#1a0a2e" opacity="0.6"/>
+      <!-- Main floor windows -->
+      <rect x="135" y="95" width="18" height="24" rx="4" fill="#1a0a2e" opacity="0.6"/>
+      <rect x="163" y="95" width="18" height="24" rx="4" fill="#1a0a2e" opacity="0.6"/>
+      <rect x="219" y="95" width="18" height="24" rx="4" fill="#1a0a2e" opacity="0.6"/>
+      <rect x="247" y="95" width="18" height="24" rx="4" fill="#1a0a2e" opacity="0.6"/>
+      <!-- Columns -->
+      <rect x="145" y="120" width="8" height="80" fill="#C9A84C" opacity="0.4"/>
+      <rect x="170" y="120" width="8" height="80" fill="#C9A84C" opacity="0.4"/>
+      <rect x="232" y="120" width="8" height="80" fill="#C9A84C" opacity="0.4"/>
+      <rect x="257" y="120" width="8" height="80" fill="#C9A84C" opacity="0.4"/>
+      <!-- Ground -->
+      <rect x="0" y="195" width="420" height="10" fill="#C9A84C" opacity="0.3"/>
+      <!-- Flag -->
+      <line x1="210" y1="0" x2="210" y2="30" stroke="#C9A84C" stroke-width="2" opacity="0.8"/>
+      <polygon points="210,0 230,8 210,16" fill="#8B0000" opacity="0.9"/>
+      <!-- Decorative top detail -->
+      <circle cx="210" cy="0" r="5" fill="#C9A84C" opacity="0.9"/>
+    </svg>
+
+    <!-- Toga figure SVG (khas UPI: merah maroon + gold + blue) -->
+    <div class="toga-figure">
+      <svg class="toga-svg" viewBox="0 0 130 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Graduation cap (togacap) -->
+        <rect x="40" y="28" width="50" height="6" rx="2" fill="#1A0A00"/>
+        <polygon points="65,8 105,28 65,28 25,28" fill="#8B0000"/>
+        <line x1="95" y1="28" x2="100" y2="48" stroke="#C9A84C" stroke-width="2"/>
+        <circle cx="101" cy="50" r="5" fill="#C9A84C"/>
+        <!-- Head -->
+        <ellipse cx="65" cy="46" rx="18" ry="20" fill="#FDBCB4"/>
+        <!-- Hair -->
+        <ellipse cx="65" cy="34" rx="18" ry="10" fill="#3D2200"/>
+        <!-- Face features -->
+        <circle cx="59" cy="46" r="2" fill="#3D2200"/>
+        <circle cx="71" cy="46" r="2" fill="#3D2200"/>
+        <path d="M60 53 Q65 58 70 53" stroke="#3D2200" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Toga body - merah maroon -->
+        <path d="M35 80 Q20 120 25 200 L105 200 Q110 120 95 80 Q80 70 65 70 Q50 70 35 80Z" fill="#8B0000"/>
+        <!-- Toga collar/yoke - gold accent -->
+        <path d="M42 82 Q65 95 88 82 L85 100 Q65 112 45 100Z" fill="#C9A84C"/>
+        <!-- White inner shirt visible -->
+        <rect x="57" y="68" width="16" height="15" rx="4" fill="white"/>
+        <!-- Blue UPI stripe on toga -->
+        <path d="M28 130 Q65 145 102 130 L102 145 Q65 160 28 145Z" fill="#003A70" opacity="0.6"/>
+        <!-- Diploma roll -->
+        <rect x="88" y="115" width="28" height="18" rx="6" fill="#FDF6E3"/>
+        <rect x="90" y="118" width="24" height="2" rx="1" fill="#C9A84C"/>
+        <rect x="90" y="123" width="18" height="2" rx="1" fill="#C9A84C"/>
+        <rect x="90" y="128" width="20" height="2" rx="1" fill="#C9A84C"/>
+        <!-- Ribbon on diploma -->
+        <rect x="98" y="113" width="10" height="24" rx="2" fill="#8B0000" opacity="0.7"/>
+        <!-- Left arm -->
+        <path d="M35 80 Q15 100 20 120" stroke="#8B0000" stroke-width="18" stroke-linecap="round" fill="none"/>
+        <!-- Right arm holding diploma -->
+        <path d="M95 80 Q115 100 100 118" stroke="#8B0000" stroke-width="18" stroke-linecap="round" fill="none"/>
+        <!-- Shoes -->
+        <ellipse cx="48" cy="198" rx="16" ry="5" fill="#1A0A00"/>
+        <ellipse cx="82" cy="198" rx="16" ry="5" fill="#1A0A00"/>
+        <!-- Gold trim bottom of toga -->
+        <path d="M25 190 Q65 200 105 190 L105 200 L25 200Z" fill="#C9A84C" opacity="0.5"/>
+        <!-- UPI emblem on toga -->
+        <circle cx="65" cy="145" r="10" fill="#003A70" opacity="0.4"/>
+        <text x="65" y="149" text-anchor="middle" font-size="7" fill="white" font-weight="bold" font-family="serif">UPI</text>
+      </svg>
+      <div class="glow-ring"></div>
+    </div>
+
+    <!-- UPI Logo badge -->
+    <div class="upi-logo-badge">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="18" r="18" fill="#8B0000"/>
+        <text x="18" y="16" text-anchor="middle" font-size="8" font-weight="900" fill="white" font-family="serif">UPI</text>
+        <text x="18" y="26" text-anchor="middle" font-size="4.5" fill="#C9A84C" font-family="sans-serif" letter-spacing="0.5">TASIKMALAYA</text>
+      </svg>
+    </div>
+
+    <!-- Active badge -->
+    <div class="badge-top">
+      <div class="badge-dot"></div>
+      OPEN ORDER 2026
+    </div>
+
+    <!-- Hero text -->
+    <div class="hero-text">
+      <h1 class="hero-title">
+        TOGA WISUDA UPI?<br>
+        <span>Kami yang Ambilkan!</span>
+      </h1>
+      <p class="hero-subtitle">📅 Pengambilan Toga: <strong style="color:#F0C84A">5 Mei 2026</strong> · Tenang di rumah, toga sampai tepat waktu ✨</p>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- HARGA - Most important -->
+    <div class="price-section">
+      <div class="section-label">💰 Daftar Harga</div>
+
+      <div class="price-cards">
+
+        <!-- PAKET KOMPLIT - highlighted -->
+        <div class="price-card highlight">
+          <div class="save-badge">HEMAT Rp 20.000!</div>
+          <div class="price-card-inner">
+            <div class="price-icon">⭐</div>
+            <div class="price-info">
+              <div class="price-name">Paket Komplit (Rekomendasi)</div>
+              <div class="price-desc">Ambil toga + Kembalikan toga + Kirim KTP</div>
+            </div>
+            <div class="price-tag">
+              <div class="price-strikethrough">Rp 100.000</div>
+              <div class="price-amount">Rp 80K</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jasa ambil -->
+        <div class="price-card regular">
+          <div class="price-card-inner">
+            <div class="price-icon">🎓</div>
+            <div class="price-info">
+              <div class="price-name">Jasa Titip Ambil Toga</div>
+              <div class="price-desc">Pengambilan toga ke Tasikmalaya</div>
+            </div>
+            <div class="price-tag">
+              <div class="price-amount">Rp 50K</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jasa kembalikan -->
+        <div class="price-card regular">
+          <div class="price-card-inner">
+            <div class="price-icon">📦</div>
+            <div class="price-info">
+              <div class="price-name">Jasa Kembalikan Toga + Kirim KTP</div>
+              <div class="price-desc">Toga dikembalikan, KTP dikirim balik ke kamu</div>
+            </div>
+            <div class="price-tag">
+              <div class="price-amount">Rp 50K</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- BENEFITS -->
+    <div class="benefits-section">
+      <div class="section-label">✅ Keunggulan Kami</div>
+      <div class="benefit-list" id="benefitList">
+
+        <div class="benefit-item" onclick="toggleBenefit(this)">
+          <div class="benefit-icon">⏱️</div>
+          <div class="benefit-text">
+            <div class="benefit-title">Hemat Waktu & Biaya Perjalanan</div>
+            <div class="benefit-desc">Tidak perlu bolak-balik Tasikmalaya</div>
+            <div class="benefit-detail">Biaya transportasi ke Tasikmalaya bisa jauh lebih mahal dan menyita waktu berharga. Cukup hubungi kami, toga datang ke tanganmu!</div>
+          </div>
+          <div class="expand-icon">▾</div>
+        </div>
+
+        <div class="benefit-item" onclick="toggleBenefit(this)">
+          <div class="benefit-icon">🛡️</div>
+          <div class="benefit-text">
+            <div class="benefit-title">Aman & Terpercaya</div>
+            <div class="benefit-desc">Dikerjakan oleh sesama mahasiswa/alumni UPI</div>
+            <div class="benefit-detail">Kami paham betul prosedur pengambilan toga UPI. Toga dijaga dengan hati-hati, tidak akan hilang atau rusak selama proses.</div>
+          </div>
+          <div class="expand-icon">▾</div>
+        </div>
+
+        <div class="benefit-item" onclick="toggleBenefit(this)">
+          <div class="benefit-icon">🪪</div>
+          <div class="benefit-text">
+            <div class="benefit-title">KTP Dikembalikan dengan Aman</div>
+            <div class="benefit-desc">KTP tidak akan hilang, kami kirim balik ke kamu</div>
+            <div class="benefit-detail">Setelah proses pengambilan dan pengembalian toga selesai, KTP kamu langsung kami kirimkan dengan aman ke alamatmu.</div>
+          </div>
+          <div class="expand-icon">▾</div>
+        </div>
+
+        <div class="benefit-item" onclick="toggleBenefit(this)">
+          <div class="benefit-icon">📋</div>
+          <div class="benefit-text">
+            <div class="benefit-title">Proses Mudah & Cepat</div>
+            <div class="benefit-desc">Hanya 3 langkah: Hubungi → Konfirmasi → Selesai</div>
+            <div class="benefit-detail">1. Hubungi kami via WhatsApp<br>2. Konfirmasi data & lakukan pembayaran<br>3. Toga dan KTP sampai di tanganmu!</div>
+          </div>
+          <div class="expand-icon">▾</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <div class="urgency-bar">
+        ⚠️ Slot Terbatas! Segera Pesan Sekarang
+      </div>
+
+      <a class="cta-button" href="https://wa.me/6281276480619?text=Halo%2C%20saya%20mau%20pesan%20jasa%20titip%20toga%20UPI" target="_blank">
+        <span class="wa-icon">💬</span>
+        PESAN VIA WHATSAPP SEKARANG
+      </a>
+
+      <div class="contact-number">
+        Hubungi: <strong>0812-7648-0619</strong>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-tagline">
+    <span class="footer-gold">Wisuda Tenang</span>, Toga di Tangan —
+    <span class="footer-gold">Semua Beres</span> bareng Jasa Titip UPI! 🎓
+  </div>
+
+</div>
+
+<script>
+  // Generate stars
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 40; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    star.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 70}%;
+      animation-delay: ${Math.random() * 2}s;
+      animation-duration: ${Math.random() * 2 + 1.5}s;
+    `;
+    starsContainer.appendChild(star);
+  }
+
+  // Toggle benefit expansion
+  function toggleBenefit(el) {
+    el.classList.toggle('expanded');
+  }
+</script>
+
+</body>
+</html>
